@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Museo Cultural</title>
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🏛️ Museo de Arte 🏛️</h1>
+    <nav>
+        <a href="#inicio"><i class="fa fa-home"></i> Inicio</a>
+        <a href="#galeria"><i class="fa fa-image"></i> Galería</a>
+        <a href="#registro"><i class="fa fa-user"></i> Registro</a>
+        <a href="#comentario"><i class="fa fa-user"></i> Comentarios</a>
+    </nav>
+</header>
+
+<!-- BANNER -->
+<section class="banner">
+    <h2>Bienvenidos al Museo</h2>
+    <p>Conectando historia, cultura y saberes ancestrales</p>
+</section>
+
+<!-- GALERÍA -->
+<section class="galeria">
+    <h2>💃Danza Folklórica💃</h2>
+    <div class="galeria-grid">
+        <img src="img/danza.jpg">
+        <img src="img/cultura.jpg">
+        <img src="img/arte.jpg">
+        <img src="img/danza1.jpeg">
+        <img src="img/danza2.jpeg">
+        <img src="img/danza3.jpeg">
+    </div>
+</section>
+
+<section class="galeria">
+    <h2>⚽Deportes </h2>
+    <h2>UNESUM GANO (5-0) ALA UNIVERSIDAD SAN FRANCISCO Y CLASIFICO A SEMIFINALES EN LOS II JUEGOS NACIONALES UNIVERCITARIOS CUENCA 2025</h2>
+    <div class="galeria-grid">
+        <img src="img/deporte1.jpeg">
+        <img src="img/deporte2.jpeg">
+        <img src="img/deporte3.jpeg">
+        <img src="img/deporte4.jpeg">
+        </div>
+</section>
+<section class="galeria">
+    <h2>🌸👑Eleccion De La Reina UNESUM🌸👑</h2>
+    <div class="galeria-grid">
+        <img src="img/reina1.jpeg">
+        <img src="img/reina2.jpeg">
+        <img src="img/reina3.jpeg">
+        <img src="img/reina4.jpeg">
+        <img src="img/reina5.jpeg">
+        <img src="img/reina6.jpeg">
+        <img src="img/reina7.jpeg">
+        <img src="img/reina8.jpeg">
+        <img src="img/reina9.jpeg">
+        <img src="img/reina10.jpeg">
+        <img src="img/reina11.jpeg">
+        <img src="img/reina12.jpeg">
+        <img src="img/reina13.jpeg">
+        <img src="img/reina14.jpeg">
+        <img src="img/reina15.jpeg">
+        <img src="img/reina16.jpeg">
+        <img src="img/reina17.jpeg">
+        <img src="img/reina18.jpeg">
+        <img src="img/reina19.jpeg">
+        </div>
+</section>
+<section class="galeria">
+    <h2>🏆OLIMPIADAS INTER FACULATADES DE LA UNESUM 🏆 </h2>
+    <div class="galeria-grid">
+        <img src="img/deporte24.jpg">
+        <img src="img/deporte25.jpg">
+        <img src="img/deporte5.jpeg">
+        <img src="img/deporte6.jpeg">
+        <img src="img/deporte7.jpeg">
+        <img src="img/deporte8.jpeg">
+        <img src="img/deporte9.jpeg">
+        <img src="img/deporte10.jpeg">
+        <img src="img/deporte11.jpeg">
+        <img src="img/deporte12.jpeg">
+        <img src="img/deporte13.jpeg">
+        <img src="img/deporte14.jpeg">
+        <img src="img/deporte15.jpeg">
+        <img src="img/deporte16.jpeg">
+        <img src="img/deporte17.jpeg">
+        <img src="img/deporte18.jpeg">
+        <img src="img/deporte19.jpeg">
+        <img src="img/deporte20.jpeg">
+        <img src="img/deporte21.jpeg">
+        <img src="img/deporte22.jpeg">
+        <img src="img/deporte23.jpeg">
+
+    </div>
+</section>
+
+
+<section class="galeria">
+    <h2>👒"HOMENAJE AL MONTUVIO ECUATORIANO"🎉</h2>
+    <div class="galeria-grid">
+        <img src="img/evento1.jpg">
+        <img src="img/evento2.jpg">
+        <img src="img/evento3.jpeg">
+        <img src="img/evento4.jpeg">
+        <img src="img/evento5.jpeg">
+        <img src="img/evento6.jpeg">
+    </div>
+</section>
+
+<section class="galeria">
+    <h2>☀️ACTIVIDAD FISICA Y DEPORTIVA⛱️ </h2>
+    <div class="galeria-grid">
+        <img src="img/actividad1.jpeg">
+        <img src="img/actividad2.jpeg">
+        <img src="img/actividad3.jpeg">
+        <img src="img/actividad4.jpeg">
+        <img src="img/acvidad5.jpeg">
+        <img src="img/actividad6.jpeg">
+    </div>
+</section>
+
+
+<!-- REGISTRO -->
+<section id="registro">
+    <h2>Registro de Visitantes</h2>
+
+    <form id="formulario">
+        <input type="text" id="nombre" placeholder="Nombre del visitante" required>
+        <button type="submit">Registrar</button>
+    </form>
+
+    <h3>Total de visitas: <span id="contador">0</span></h3>
+    <ul id="lista"></ul>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    let contador = localStorage.getItem("contadorVisitas")
+        ? parseInt(localStorage.getItem("contadorVisitas"))
+        : 0;
+
+    const contadorSpan = document.getElementById("contador");
+    contadorSpan.textContent = contador;
+
+    let listaGuardada = JSON.parse(localStorage.getItem("listaVisitantes")) || [];
+    const lista = document.getElementById("lista");
+
+    listaGuardada.forEach(nombre => {
+        const li = document.createElement("li");
+        li.textContent = nombre;
+        lista.appendChild(li);
+    });
+
+    const formulario = document.getElementById("formulario");
+
+    formulario.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const nombreInput = document.getElementById("nombre");
+        const nombre = nombreInput.value.trim();
+
+        if (nombre !== "") {
+            contador++;
+            contadorSpan.textContent = contador;
+            localStorage.setItem("contadorVisitas", contador);
+
+            const nuevoElemento = document.createElement("li");
+            nuevoElemento.textContent = nombre;
+            lista.appendChild(nuevoElemento);
+
+            listaGuardada.push(nombre);
+            localStorage.setItem("listaVisitantes", JSON.stringify(listaGuardada));
+
+            nombreInput.value = "";
+        }
+    });
+
+});
+</script>
+
+
+<!-- CONTACTO -->
+<section id="comentario">
+    <h2>📩 Comentarios </h2>
+
+    <form id="contactoForm">
+        <input type="text" placeholder="Nombre" required><br><br>
+        <textarea placeholder="Mensaje" required></textarea><br><br>
+        <button type="submit">Enviar Mensaje</button>
+    </form>
+
+    <p id="mensajeConfirmacion"></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-contenido">
+
+        <div class="footer-info">
+            <h3>🏛️ Museo Cultural🏛️</h3>
+            <p>📧 correo </p>
+            <p>📞 +593 96 879 5567</p>
+        </div>
+
+        <div class="footer-redes">
+            <h4>Síguenos</h4>
+            <a href="https://www.facebook.com/SvicPgue" target="_blank">
+                <i class="fab fa-facebook"></i>
+            </a>
+
+            <a href="https://twitter.com" target="_blank">
+                <i class="fab fa-twitter"></i>
+            </a>
+
+            <a href="https://instagram.com" target="_blank">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+            <a href="https://wa.me/593968795567" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <p class="footer-copy">
+        © 2026 Museo Cultural | Desarrollado por Sariah Plua
+    </p>
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

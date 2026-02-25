@@ -1,0 +1,199 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #e0f7fa, #ffffff);
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(to right, #16c473, #13804d);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav a {
+    color: #ffeb3b;
+    margin: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: white;
+}
+
+/* BANNER */
+.banner {
+    background-image: url("img/carrusel1.jpeg");
+    background-size: cover;
+    background-position: center;
+    color: rgb(23, 19, 19);
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.banner h2 {
+    font-size: 40px;
+}
+
+/* SECCIONES */
+section {
+    margin: 30px;
+    padding: 40px;
+    background: rgb(67, 166, 80);
+    border-radius: 15px;
+    box-shadow: 0px 5px 10px rgba(14, 12, 12, 0.2);
+}
+
+/* ===== GALERIA EN FILAS DE 3 ===== */
+.galeria {
+    margin: 40px auto;
+    max-width: 1200px;
+}
+
+.galeria h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #dce5e6;
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas */
+    gap: 20px;
+}
+
+.galeria-grid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0px 8px 15px rgba(0,0,0,0.2);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+/* EFECTO HOVER */
+.galeria-grid img:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 12px 25px rgba(0,0,0,0.35);
+}
+
+/* RESPONSIVE CELULAR */
+@media (max-width: 768px) {
+    .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .galeria-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.slider img:hover {
+    transform: scale(1.05);
+}
+
+/* FORMULARIO */
+input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #d8dede;
+}
+
+button {
+    padding: 10px 20px;
+    background: #ff9800;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f57c00;
+}
+
+/* ===== FOOTER PROFESIONAL ===== */
+footer {
+    background: linear-gradient(to right, #004d40, #00796b);
+    color: white;
+    padding: 40px 20px 20px;
+    margin-top: 60px;
+}
+
+.footer-contenido {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-info h3 {
+    margin-bottom: 10px;
+    color: #ffeb3b;
+}
+
+.footer-info p {
+    margin: 5px 0;
+}
+
+.footer-redes h4 {
+    margin-bottom: 10px;
+}
+
+.footer-redes a {
+    font-size: 28px;
+    margin: 0 10px;
+    color: #ffffff;
+    transition: transform 0.4s, color 0.4s;
+}
+
+.footer-redes a:hover {
+    transform: translateY(-5px) scale(1.2);
+    color: #ff9800;
+}
+
+.footer-copy {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .footer-contenido {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .banner h2 {
+        font-size: 28px;
+    }
+}
+/* CONTACTO */
+#contacto textarea {
+    width: 80%;
+    height: 100px;
+    border-radius: 8px;
+    padding: 10px;
+}
+/* ===== VIDEO EN GALERIA ===== */
+.video-galeria {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0px 8px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+}
